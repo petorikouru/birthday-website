@@ -1,0 +1,166 @@
+:root {
+    --blue: #bfd6db;
+    --brown: #684a3b;
+    --cream: #fff8ed;
+    --pink: #d96e80;
+    --border: #aa8065;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--blue);
+    color: var(--brown);
+    font-family: Arial, sans-serif;
+}
+
+main {
+    max-width: 480px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(32px, 8vw, 44px);
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+img {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin: 0 auto 25px;
+    border-radius: 20px;
+}
+
+button {
+    font-family: inherit;
+    font-size: 18px;
+    color: var(--brown);
+    background-color: var(--cream);
+    border: 1.5px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 25px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+#open-letter {
+    width: 100%;
+    position: relative;
+    padding-top: 45px;
+    overflow: hidden;
+}
+
+#open-letter::before {
+    content: "";
+    position: absolute;
+    top: -35px;
+    left: 0;
+    width: 100%;
+    height: 70px;
+    border-bottom: 2px solid var(--border);
+    border-radius: 50%;
+}
+
+#open-letter::after {
+    content: "♥";
+    position: absolute;
+    top: 13px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--pink);
+    font-size: 26px;
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+#preview,
+#letter {
+    background-color: var(--cream);
+    border-radius: 22px;
+    margin-top: 25px;
+    padding: 25px;
+    text-align: left;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+#preview {
+    font-style: italic;
+}
+
+#letter h2 {
+    text-align: center;
+    font-size: 24px;
+}
+
+#close-letter {
+    display: block;
+    margin: 25px auto 0;
+    font-size: 15px;
+}
+
+#letter {
+    animation: fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#birthday-cake {
+    margin-top: 40px;
+}
+
+.cake {
+    width: 140px;
+    margin: 25px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#flame {
+    width: 14px;
+    height: 23px;
+    background: #ffbd59;
+    border-radius: 50% 50% 50% 50%;
+}
+
+.candle {
+    width: 12px;
+    height: 35px;
+    background-color: var(--pink);
+}
+
+.cake-base {
+    width: 140px;
+    height: 65px;
+    background-color: #e5b18a;
+    border-top: 15px solid var(--cream);
+    border-radius: 15px;
+}
+
+#flame.extinguished {
+    opacity: 0;
+}
